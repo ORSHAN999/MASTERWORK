@@ -1,0 +1,17 @@
+# Laureate Construction LLC
+
+> Laureate Construction LLC is a Nevada construction company providing kitchen remodeling, bathroom remodeling and home renovation in the Las Vegas area.
+
+## Services
+- Kitchen remodeling: layout changes, cabinets, countertops, backsplash and flooring
+- Bathroom remodeling: showers, tubs, vanities, tile and fixtures
+- Home renovation: interior updates and finish work for residential properties
+
+## Contact
+- Website: https://YOUR-DOMAIN.com/
+- Phone: (000) 000-0000
+- Email: info@YOUR-DOMAIN.com
+- Service area: Las Vegas, Nevada and surrounding areas
+
+## Pages
+- [Home](https://YOUR-DOMAIN.com/): services, about and contact on one page
