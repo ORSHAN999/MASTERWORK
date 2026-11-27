@@ -1,0 +1,20 @@
+{
+  "name": "Laureate Construction LLC",
+  "handle": "@laureateconstruction",
+  "location": "Las Vegas, Nevada",
+  "services": ["Kitchen remodeling", "Bathroom remodeling", "Home renovation"],
+  "voice": "Professional, warm, plain-spoken. Craftsmanship and clear communication. No hype, no fake claims, no invented customer names, prices, or project facts.",
+  "colors": { "ink": "#262d31", "accent": "#3d5a6b", "soft": "#eef2f4" },
+  "cta": "Request a free estimate - link in bio.",
+  "base_hashtags": ["#LasVegasRemodeling", "#KitchenRemodel", "#BathroomRemodel", "#HomeRenovation", "#LasVegasHomes", "#NevadaContractor"],
+  "pillars": [
+    "Remodeling tip (practical homeowner advice)",
+    "Behind the scenes (process: framing, rough-in, tile, finish work)",
+    "Kitchen design idea",
+    "Bathroom design idea",
+    "Myth vs fact about remodeling",
+    "Planning and budgeting checklist",
+    "Materials spotlight (countertops, tile, cabinets, flooring)",
+    "Las Vegas home tip (desert climate, hard water, HVAC, heat)"
+  ]
+}

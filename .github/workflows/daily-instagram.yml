@@ -1,0 +1,45 @@
+name: Daily Instagram post
+
+on:
+  schedule:
+    - cron: "0 16 * * *"   # 16:00 UTC = 8am Las Vegas (PST); adjust as needed
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (do not post to Instagram)"
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL || format('https://raw.githubusercontent.com/{0}/{1}', github.repository, github.ref_name) }}
+      REQUIRE_APPROVAL: ${{ vars.REQUIRE_APPROVAL }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == 'true' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - name: Generate post
+        run: python social/daily_post.py generate
+      - name: Commit generated image (must be public before Instagram can fetch it)
+        run: |
+          git config user.name "social-bot"
+          git config user.email "social-bot@users.noreply.github.com"
+          git add social/out social/history.json
+          git diff --cached --quiet || git commit -m "Daily Instagram post $(date -u +%F)"
+          git push
+      - name: Publish to Instagram
+        run: python social/daily_post.py publish
+      - name: Save publish status
+        run: |
+          git add social/history.json
+          git diff --cached --quiet || git commit -m "Update post status"
+          git push
